@@ -1,284 +1,432 @@
-/* =========================
-   SHARED CONTENT WIDTH
-========================= */
-
-.content {
-  width: min(100% - 64px, 620px);
-  margin: 0 auto;
+.mainContainer {
+  width: min(calc(100% - 192px), 1320px);
+  margin-inline: auto;
 }
 
+.galleryContainer {
+  width: calc(100% - 160px);
+  margin-inline: auto;
+}
 
-/* =========================
-   FILM PROJECT SECTION
-========================= */
-
-.project {
+.hero {
+  position: relative;
   width: 100%;
-  padding: 110px 0 75px;
-
-  background: #ffffff;
-}
-
-.projectTitle {
-  margin-bottom: 42px;
-
-  font-family: "Montserrat", sans-serif;
-  font-size: 20px;
-  font-weight: 700;
-  line-height: 1;
+  height: 100vh;
+  height: 100dvh;
+  min-height: 100vh;
+  background: #000000;
+  overflow: hidden;
+  isolation: isolate;
 }
 
 
-/* =========================
-   FILM VIDEO
-========================= */
+.heroVideo {
+  position: absolute;
 
-.video {
+  top: 50%;
+  left: 50%;
+
+  width: max(100vw, 177.78vh);
+  height: max(100vh, 56.25vw);
+
+  transform: translate(-50%, -50%);
+
+  border: 0;
+  pointer-events: none;
+}
+
+
+.heroCover {
+  object-fit: cover;
+}
+
+.heroPlaceholder {
   width: 100%;
-  aspect-ratio: 16 / 9;
-
+  height: 100%;
   display: flex;
   align-items: center;
   justify-content: center;
-
-  background: #cfcfcf;
-
-  overflow: hidden;
-}
-
-.video iframe {
-  width: 100%;
-  height: 100%;
-
-  border: 0;
-}
-
-.video span {
+  background: #cccccb;
   font-family: "Montserrat", sans-serif;
-  font-size: 12px;
-  font-weight: 500;
-}
-
-
-/* =========================
-   IDEA BEHIND IT
-========================= */
-
-.idea {
-  padding-top: 48px;
-}
-
-.idea h2 {
-  margin-bottom: 14px;
-
-  font-family: "Montserrat", sans-serif;
-  font-size: 18px;
+  font-size: 17.6px;
   font-weight: 600;
 }
 
-.idea p {
-  font-family: "Montserrat", sans-serif;
-  font-size: 17px;
-  font-weight: 400;
-  white-space: pre-wrap;
-
-  line-height: 1.25;
-}
-
-
-/* =========================
-   LET'S CONNECT
-========================= */
-
-.connect {
+.projectSection {
   width: 100%;
-
-  padding: 48px 0 35px;
-
-  background: #eeeeee;
+  background: #fff5dc;
+  padding: 120px 0 55px;
 }
 
-.connectTitle {
-  margin-bottom: 38px;
-
-  font-family: "Montserrat", sans-serif;
-  font-size: 20px;
-  font-weight: 700;
-}
-
-
-/* =========================
-   CONTACT BOX
-========================= */
-
-.contactBox {
-  width: 100%;
-
-  padding: 28px 36px;
-
-  background: #d8d8d8;
-}
-
-.contactRow {
+.projectGrid {
   display: grid;
-
-  grid-template-columns: 42px 1fr;
-  align-items: center;
-
-  gap: 18px;
-
-  margin-bottom: 18px;
+  grid-template-columns: 450px minmax(0, 1fr);
+  gap: 40px;
+  align-items: start;
 }
 
-.contactRow:last-child {
+.projectSidebar {
+  min-width: 0;
+}
+
+.projectTitle {
+  margin: 0 0 20px;
+  font-family: "Montserrat", sans-serif;
+  font-size: 72px;
+  font-weight: 500;
+  line-height: 1;
+  color: #8d191c;
+  overflow-wrap: anywhere;
+}
+
+.sidebarLine {
+  width: 100%;
+  height: 1px;
+  background: #970000;
+}
+
+.studio {
+  margin: 20px 0;
+  font-family: "Montserrat", sans-serif;
+  font-size: 19.2px;
+  font-weight: 400;
+  line-height: 1.2;
+  color: #8d191c;
+}
+
+.location {
+  margin: 20px 0;
+  font-family: "Montserrat", sans-serif;
+  font-size: 22.4px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: #8d191c;
+}
+
+.projectContent {
+  min-width: 0;
+}
+
+.headline {
+  margin: 0 0 35px;
+  font-family: "Montserrat", sans-serif;
+  font-size: 22.4px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: #8d191c;
+}
+
+.description {
+  font-family: "Montserrat", sans-serif;
+  font-size: 19.2px;
+  font-weight: 400;
+  line-height: 1.25;
+  color: #000000;
+}
+
+.description p {
+  margin: 0 0 32px;
+}
+
+.description p:last-child {
   margin-bottom: 0;
 }
 
-.icon {
+.nextProject {
+  width: fit-content;
+  max-width: 100%;
+
   display: flex;
-  align-items: center;
-  justify-content: center;
+  align-items: flex-start;
 
-  font-size: 25px;
+  gap: 14px;
+
+  margin-top: 55px;
+  margin-left: 0;
+  margin-right: 0;
+
+  color: #8d191c;
+  text-decoration: none;
 }
 
-.contactField {
-  width: 100%;
-  height: 34px;
-
-  border: 1px solid #333333;
-
-  background: transparent;
+.nextImages {
+  position: relative;
+  width: 288px;
+  height: 152px;
+  flex-shrink: 0;
 }
 
+.nextImageBack {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 88%;
+  height: 84%;
+  overflow: hidden;
+  background: #d9d9d9;
+}
 
-/* =========================
-   FOOTER
-========================= */
+.nextImageFront {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 88%;
+  height: 84%;
+  overflow: hidden;
+  background: #d9d9d9;
+  transition: transform 0.25s ease;
+}
 
-.footer {
-  margin-top: 85px;
-  padding-bottom: 5px;
+.nextImageBack img,
+.nextImageFront img {
+  object-fit: cover;
+}
 
-  text-align: center;
+.nextText {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+
+  gap: 12px;
 
   font-family: "Montserrat", sans-serif;
-  font-size: 11px;
-  font-weight: 400;
+  font-size: 22.4px;
+  font-weight: 600;
+  line-height: 1.1;
+  color: #8d191c;
 }
 
+.nextArrow {
+  width: 25.6px;
+  height: 24px;
+  object-fit: contain;
+}
 
-/* =========================
-   TABLET
-========================= */
+.nextProject:hover .nextImageFront {
+  transform: translate(4px, -4px);
+}
 
-@media (max-width: 768px) {
-  .content {
-    width: calc(100% - 48px);
-    max-width: 620px;
+.gallerySection {
+  width: 100%;
+  background: #fff5dc;
+  border-top: 1px solid #970000;
+  padding: 80px 0;
+}
+
+.galleryGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  justify-content: center;
+  gap: 20px;
+}
+
+.galleryItem {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 423 / 238;
+  overflow: hidden;
+  background: #d9d9d9;
+}
+
+.galleryImage {
+  object-fit: cover;
+}
+
+.galleryPlaceholder {
+  width: 100%;
+  height: 100%;
+  background: #d9d9d9;
+}
+
+@media (max-width: 1280px) {
+  .mainContainer {
+    width: calc(100% - 120px);
   }
 
-  .project {
-    padding: 90px 0 60px;
+  .galleryContainer {
+    width: calc(100% - 160px);
+  }
+
+  .projectGrid {
+    grid-template-columns: 320px minmax(0, 1fr);
+    gap: 70px;
   }
 
   .projectTitle {
-    margin-bottom: 32px;
-
-    font-size: 18px;
+    font-size: 56px;
   }
 
-  .idea {
-    padding-top: 38px;
+  .studio {
+    font-size: 16px;
   }
 
-  .connect {
-    padding: 44px 0 30px;
+  .location {
+    font-size: 17.6px;
   }
 
-  .connectTitle {
-    margin-bottom: 30px;
-
-    font-size: 18px;
+  .headline {
+    font-size: 19.2px;
   }
 
-  .footer {
-    margin-top: 65px;
+  .description {
+    font-size: 16px;
+  }
+
+  .nextImages {
+    width: 240px;
+    height: 128px;
+  }
+
+  .nextText {
+    font-size: 19.2px;
+  }
+
+  .galleryGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
   }
 }
 
+@media (max-width: 900px) {
+  .mainContainer,
+  .galleryContainer {
+    width: calc(100% - 64px);
+  }
 
-/* =========================
-   MOBILE
-========================= */
+  .projectSection {
+    padding: 85px 0 55px;
+  }
 
-@media (max-width: 480px) {
-  .content {
+  .projectGrid {
+    grid-template-columns: 220px minmax(0, 1fr);
+    gap: 35px;
+  }
+
+  .projectTitle {
+    font-size: 43.2px;
+  }
+
+  .studio {
+    font-size: 12.8px;
+  }
+
+  .location {
+    font-size: 14.4px;
+  }
+
+  .headline {
+    font-size: 16px;
+  }
+
+  .description {
+    font-size: 12.8px;
+    line-height: 1.4;
+  }
+
+  .nextProject {
+    margin-top: 45px;
+    gap: 12px;
+  }
+
+  .nextImages {
+    width: 176px;
+    height: 100px;
+  }
+
+  .nextText {
+    font-size: 15.2px;
+  }
+
+  .nextArrow {
+    width: 20px;
+    height: 19.2px;
+  }
+
+  .gallerySection {
+    padding: 32px 0;
+  }
+
+  .galleryGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+}
+
+@media (max-width: 600px) {
+  .mainContainer,
+  .galleryContainer {
     width: calc(100% - 40px);
   }
 
-  .project {
-    padding: 75px 0 50px;
+  .projectSection {
+    padding: 65px 0 45px;
+  }
+
+  .projectGrid {
+    grid-template-columns: 1fr;
+    gap: 40px;
   }
 
   .projectTitle {
-    margin-bottom: 26px;
-
-    font-size: 16px;
+    font-size: clamp(33.6px, 8.8vw, 48px);
+    overflow-wrap: normal;
   }
 
-  .video span {
-    font-size: 10px;
-  }
-
-  .idea {
-    padding-top: 30px;
-  }
-
-  .idea h2 {
-    margin-bottom: 10px;
-
+  .studio {
     font-size: 12px;
   }
 
-  .idea p {
-    font-size: 10px;
-    line-height: 1.3;
+  .location {
+    font-size: 13.6px;
   }
 
-  .connect {
-    padding: 36px 0 25px;
+  .headline {
+    font-size: 15.2px;
+    margin-bottom: 25px;
   }
 
-  .connectTitle {
+  .description {
+    font-size: 12px;
+    line-height: 1.5;
+  }
+
+  .description p {
     margin-bottom: 24px;
-
-    font-size: 16px;
   }
 
-  .contactBox {
-    padding: 22px 24px;
+  .nextProject {
+    margin-top: 40px;
+    gap: 10px;
   }
 
-  .contactRow {
-    grid-template-columns: 30px 1fr;
-
-    gap: 12px;
-
-    margin-bottom: 14px;
+  .nextImages {
+    width: min(48vw, 176px);
+    height: auto;
+    aspect-ratio: 360 / 190;
   }
 
-  .icon {
-    font-size: 20px;
+  .nextText {
+    font-size: 12.8px;
+    gap: 10px;
   }
 
-  .contactField {
-    height: 29px;
+  .nextArrow {
+    width: 16px;
+    height: 16px;
   }
 
-  .footer {
-    margin-top: 55px;
+  .gallerySection {
+    padding: 20px 0;
+  }
 
-    font-size: 9px;
+  .galleryGrid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nextImageFront {
+    transition: none;
   }
 }

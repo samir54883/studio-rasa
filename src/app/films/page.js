@@ -1,15 +1,29 @@
+import { notFound } from "next/navigation";
+
 import Navbar from "@/components/Navbar/Navbar";
-import Films from "@/components/Films/Films";
+import FilmProject from "@/components/FilmProject/FilmProject";
 
-import { films } from "@/data/films";
+import { films, getFilmBySlug, getFilmStaticParams } from "@/data/films";
 
-export default function FilmsPage() {
+export function generateStaticParams() {
+  return getFilmStaticParams();
+}
+
+export default async function FilmProjectPage({ params }) {
+  const { slug } = await params;
+
+  const film = getFilmBySlug(slug);
+
+  if (!film) {
+    notFound();
+  }
+
   return (
     <>
       <Navbar />
 
       <main>
-        <Films films={films} />
+        <FilmProject film={film} />
       </main>
     </>
   );
