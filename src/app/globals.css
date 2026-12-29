@@ -40,3 +40,26 @@ video {
   display: block;
   max-width: 100%;
 }
+
+mux-player {
+  --media-font-family: "Montserrat", sans-serif;
+
+  --media-secondary-color: transparent;
+  --media-control-background: rgba(110, 19, 22, 0.85);
+  --media-control-hover-background: #8D191C;
+
+  --media-menu-background: #6E1316;
+  --media-menu-border-radius: 6px;
+  --media-menu-item-hover-background: rgba(255, 243, 224, 0.12);
+  --media-menu-item-checked-indicator-color: #FFF3E0;
+}
+
+mux-player::part(button),
+mux-player::part(time),
+mux-player::part(range) {
+  border-radius: 6px;
+  margin: 0 3px;
+  --media-time-range-buffered-color: transparent;
+  --media-range-thumb-background: #FFF3E0;
+  --media-range-thumb-border: none;
+}

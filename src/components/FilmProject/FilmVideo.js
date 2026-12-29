@@ -2,6 +2,14 @@
 
 import MuxPlayer from "@mux/mux-player-react";
 
+const ACCENT = "#8D191C";
+
+const MENU_CSS = `
+  media-chrome-menu-item[aria-checked="true"] {
+    color: ${ACCENT};
+  }
+`;
+
 function getPlaybackId(url) {
   if (!url) return null;
   try {
@@ -11,6 +19,26 @@ function getPlaybackId(url) {
   } catch {
     return /^[A-Za-z0-9]+$/.test(url) ? url : null;
   }
+}
+
+function styleMenus(root) {
+  if (!root) return;
+
+  root.querySelectorAll("*").forEach((el) => {
+    if (!el.shadowRoot) return;
+
+    if (
+      el.tagName.includes("MENU") &&
+      !el.shadowRoot.querySelector("style[data-rasa]")
+    ) {
+      const style = document.createElement("style");
+      style.dataset.rasa = "";
+      style.textContent = MENU_CSS;
+      el.shadowRoot.appendChild(style);
+    }
+
+    styleMenus(el.shadowRoot);
+  });
 }
 
 const wrapperStyle = {
@@ -37,8 +65,14 @@ export default function FilmVideo({ url, title }) {
 
   if (!playbackId) return null;
 
+  const handleLoaded = (event) => {
+    styleMenus(event.target.shadowRoot);
+  };
+
   const handleFirstPlay = (event) => {
     const player = event.target;
+    styleMenus(player.shadowRoot);
+
     if (player.dataset.soundChecked) return;
     player.dataset.soundChecked = "true";
 
@@ -55,11 +89,13 @@ export default function FilmVideo({ url, title }) {
         metadata={{ video_title: title }}
         streamType="on-demand"
         thumbnailTime={0}
-        accentColor="#6E1316"
+        primaryColor="#FFF3E0"
+        accentColor={ACCENT}
         autoPlay="muted"
         muted
         loop
         playsInline
+        onLoadedMetadata={handleLoaded}
         onPlaying={handleFirstPlay}
       />
     </div>
