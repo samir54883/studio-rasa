@@ -3,6 +3,7 @@ import Image from "next/image";
 import styles from "./FilmProject.module.css";
 import Footer from "@/components/Footer/Footer";
 import { getNextFilm } from "@/data/films";
+import FilmVideo from "./FilmVideo";
 
 const basePath = "/studio-rasa";
 
@@ -21,20 +22,17 @@ export default function FilmProject({ film }) {
 
   return (
     <>
-      <section
+            <section
         className={styles.hero}
         aria-label={`${film.title} project film`}
       >
         {film.videoUrl ? (
-          <iframe
-  className={styles.heroVideo}
-  src={film.videoUrl}
-  title={`${film.title} cinematic film`}
-  allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
-  allowFullScreen
-  referrerPolicy="strict-origin-when-cross-origin"
-  tabIndex={-1}
-/>
+          <FilmVideo
+            url={film.videoUrl}
+            title={`${film.title} cinematic film`}
+            className={styles.heroPlayer}
+            fallbackClassName={styles.heroVideo}
+          />
         ) : film.coverImage ? (
           <Image
             src={film.coverImage}

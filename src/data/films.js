@@ -29,7 +29,7 @@ export const films = [
       "https://res.cloudinary.com/jeruqljl/image/upload/v1796936971/Still_2026-12-08_194933_2.12.1_1.png",
       "https://res.cloudinary.com/jeruqljl/image/upload/v1796936969/Still_2026-12-08_194933_1.16.1_1.png",
       "https://res.cloudinary.com/jeruqljl/image/upload/v1796937019/Still_2026-12-08_194933_1.26.1_1.png",
-      "https://res.cloudinary.com/jeruqljl/image/upload/v1796937019/Still_2026-12-08_194933_1.26.1_1.png",
+      "https://res.cloudinary.com/jeruqljl/image/upload/v1796936967/Still_2026-12-08_194933_1.17.1_1.png",
       "https://res.cloudinary.com/jeruqljl/image/upload/v1796937006/Still_2026-12-08_194933_2.39.1_1.png",
       "https://res.cloudinary.com/jeruqljl/image/upload/v1796937019/Still_2026-12-08_194933_2.18.1_1.png",
       "https://res.cloudinary.com/jeruqljl/image/upload/v1796937018/Still_2026-12-08_194933_2.41.1_1.png",
