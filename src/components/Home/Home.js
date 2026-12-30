@@ -132,15 +132,14 @@ export default function Home() {
                       <h3 className={styles.projectTitle}>
                         {project.titleBreak ? (
                           <>
-                            {project.title.split(" ")[0]}
-                            <br />
+                            {project.title.split(" ")[0]}{" "}
+                            <br className={styles.titleBreak} />
                             {project.title.split(" ").slice(1).join(" ")}
                           </>
                         ) : (
                           project.title
                         )}
                       </h3>
-
                       <p className={styles.projectSubtitle}>
                         {project.subtitle}
                       </p>

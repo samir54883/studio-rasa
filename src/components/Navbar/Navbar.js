@@ -13,7 +13,14 @@ export default function Navbar() {
 
   const [isVisible, setIsVisible] = useState(false);
   const [isOverContent, setIsOverContent] = useState(false);
-const [showCreamShape, setShowCreamShape] = useState(false);
+  const [showCreamShape, setShowCreamShape] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [menuPath, setMenuPath] = useState(pathname);
+
+  if (menuPath !== pathname) {
+    setMenuPath(pathname);
+    setMenuOpen(false);
+  }
 
   const isHome = pathname === "/";
 
@@ -85,7 +92,9 @@ const [showCreamShape, setShowCreamShape] = useState(false);
 
       setIsVisible(currentScroll >= revealPoint);
       setIsOverContent(crossedVideoBoundary);
-      setShowCreamShape(videoPassedViewport && !touchingFooter );
+      setShowCreamShape(
+        videoPassedViewport && !touchingFooter
+      );
     };
 
     const requestUpdate = () => {
@@ -112,6 +121,50 @@ const [showCreamShape, setShowCreamShape] = useState(false);
     };
   }, [pathname]);
 
+
+  useEffect(() => {
+    if (!menuOpen) return;
+
+    const previousOverflow = document.body.style.overflow;
+
+    document.body.style.overflow = "hidden";
+
+    const onKeyDown = (event) => {
+      if (event.key === "Escape") {
+        setMenuOpen(false);
+      }
+    };
+
+    const onResize = () => {
+      if (window.innerWidth > 768) {
+        setMenuOpen(false);
+      }
+    };
+
+    window.addEventListener("keydown", onKeyDown);
+    window.addEventListener("resize", onResize);
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+
+      window.removeEventListener("keydown", onKeyDown);
+      window.removeEventListener("resize", onResize);
+    };
+  }, [menuOpen]);
+
+  const closeMenu = () => setMenuOpen(false);
+
+  const goToContact = (event) => {
+    event.preventDefault();
+    setMenuOpen(false);
+
+    window.setTimeout(() => {
+      document
+        .getElementById("contact")
+        ?.scrollIntoView({ behavior: "smooth" });
+    }, 50);
+  };
+
   const headerClassName = [
     styles.header,
     isVisible ? styles.visible : styles.hidden,
@@ -119,77 +172,206 @@ const [showCreamShape, setShowCreamShape] = useState(false);
     showCreamShape ? styles.withCreamShape : "",
   ].join(" ");
 
-  return (
-    <header className={headerClassName}>
-      <nav
-        className={styles.nav}
-        aria-label="Main navigation"
-      >
-        <Link
-          href="/"
-          className={styles.logoLink}
-          aria-label="Studio Rasa Home"
-          tabIndex={isVisible ? undefined : -1}
-        >
-          <img
-            src={
-              isOverContent
-                ? `${basePath}/logo/logo-red.svg`
-                : `${basePath}/logo/logo-cream.svg`
-            }
-            alt="Studio Rasa"
-            className={styles.logo}
-          />
-        </Link>
+  const menuTab = menuOpen ? undefined : -1;
 
-        <div className={styles.navLinks}>
+  return (
+    <>
+      <header className={headerClassName}>
+        <nav
+          className={styles.nav}
+          aria-label="Main navigation"
+        >
           <Link
             href="/"
-            className={
-              isHome ? styles.active : styles.navLink
-            }
-            aria-current={isHome ? "page" : undefined}
+            className={styles.logoLink}
+            aria-label="Studio Rasa Home"
             tabIndex={isVisible ? undefined : -1}
           >
-            HOME
+            <img
+              src={
+                isOverContent
+                  ? `${basePath}/logo/logo-red.svg`
+                  : `${basePath}/logo/logo-cream.svg`
+              }
+              alt="Studio Rasa"
+              className={styles.logo}
+            />
+          </Link>
+
+          <div className={styles.navLinks}>
+            <Link
+              href="/"
+              className={isHome ? styles.active : styles.navLink}
+              aria-current={isHome ? "page" : undefined}
+              tabIndex={isVisible ? undefined : -1}
+            >
+              HOME
+            </Link>
+
+            <Link
+              href="/#films"
+              className={isFilms ? styles.active : styles.navLink}
+              aria-current={isFilms ? "page" : undefined}
+              tabIndex={isVisible ? undefined : -1}
+            >
+              FILMS
+            </Link>
+
+            <Link
+              href="/about"
+              className={isAbout ? styles.active : styles.navLink}
+              aria-current={isAbout ? "page" : undefined}
+              tabIndex={isVisible ? undefined : -1}
+            >
+              ABOUT
+            </Link>
+          </div>
+
+          <Link
+            href="#contact"
+            className={styles.contactButton}
+            tabIndex={isVisible ? undefined : -1}
+          >
+            <span>Let&apos;s Frame Something</span>
+
+            <span
+              className={styles.arrow}
+              aria-hidden="true"
+            />
+          </Link>
+
+          <button
+            type="button"
+            className={styles.menuButton}
+            aria-label="Open menu"
+            aria-expanded={menuOpen}
+            aria-controls="mobile-menu"
+            onClick={() => setMenuOpen(true)}
+            tabIndex={isVisible ? undefined : -1}
+          >
+            <span />
+            <span />
+            <span />
+          </button>
+        </nav>
+      </header>
+
+      <div
+        id="mobile-menu"
+        className={`${styles.mobileMenu} ${
+          menuOpen ? styles.menuOpen : ""
+        }`}
+        role="dialog"
+        aria-modal="true"
+        aria-label="Menu"
+        aria-hidden={!menuOpen}
+      >
+        <div className={styles.menuTop}>
+          <Link
+            href="/"
+            className={styles.menuLogoLink}
+            aria-label="Studio Rasa Home"
+            onClick={closeMenu}
+            tabIndex={menuTab}
+          >
+            <img
+              src={`${basePath}/logo/logo-cream.svg`}
+              alt="Studio Rasa"
+              className={styles.menuLogo}
+            />
+          </Link>
+
+          <button
+            type="button"
+            className={styles.closeButton}
+            aria-label="Close menu"
+            onClick={closeMenu}
+            tabIndex={menuTab}
+          >
+            <span />
+            <span />
+          </button>
+        </div>
+
+        <nav
+          className={styles.menuLinks}
+          aria-label="Mobile navigation"
+        >
+          <Link
+            href="/"
+            className={`${styles.menuLink} ${
+              isHome ? styles.menuLinkActive : ""
+            }`}
+            aria-current={isHome ? "page" : undefined}
+            onClick={closeMenu}
+            tabIndex={menuTab}
+          >
+            Home
           </Link>
 
           <Link
             href="/#films"
-            className={
-              isFilms ? styles.active : styles.navLink
-            }
+            className={`${styles.menuLink} ${
+              isFilms ? styles.menuLinkActive : ""
+            }`}
             aria-current={isFilms ? "page" : undefined}
-            tabIndex={isVisible ? undefined : -1}
+            onClick={closeMenu}
+            tabIndex={menuTab}
           >
-            FILMS
+            Films
           </Link>
 
           <Link
             href="/about"
-            className={
-              isAbout ? styles.active : styles.navLink
-            }
+            className={`${styles.menuLink} ${
+              isAbout ? styles.menuLinkActive : ""
+            }`}
             aria-current={isAbout ? "page" : undefined}
-            tabIndex={isVisible ? undefined : -1}
+            onClick={closeMenu}
+            tabIndex={menuTab}
           >
-            ABOUT
+            About
           </Link>
+        </nav>
+
+        <div className={styles.menuFooter}>
+          <a
+            href="#contact"
+            className={styles.menuContact}
+            onClick={goToContact}
+            tabIndex={menuTab}
+          >
+            <span>Let&apos;s Frame Something</span>
+
+            <span
+              className={styles.arrow}
+              aria-hidden="true"
+            />
+          </a>
+
+          <div className={styles.menuMeta}>
+            <a href="tel:+919164208221" tabIndex={menuTab}>
+              +91 9164208221
+            </a>
+
+            <a
+              href="https://www.instagram.com/studio.rasa.in/"
+              target="_blank"
+              rel="noopener noreferrer"
+              tabIndex={menuTab}
+            >
+              studio.rasa.in
+            </a>
+
+            <a
+              href="mailto:sagar.studiorasa@gmail.com"
+              tabIndex={menuTab}
+            >
+              sagar.studiorasa@gmail.com
+            </a>
+          </div>
         </div>
-
-        <Link
-          href="#contact"
-          className={styles.contactButton}
-          tabIndex={isVisible ? undefined : -1}
-        >
-          <span>Let&apos;s Frame Something</span>
-
-          <span
-            className={styles.arrow}
-            aria-hidden="true"
-          />
-        </Link>
-      </nav>
-    </header>
+      </div>
+    </>
   );
 }

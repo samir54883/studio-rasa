@@ -308,7 +308,7 @@
 
 @media (max-width: 600px) {
   .mainContainer {
-    width: calc(100% - 40px);
+    width: 82vw;
   }
 }
 
@@ -316,7 +316,17 @@
   .content {
     width: calc(100% - 32px);
   }
+  .projectImageLink {
+    order: -1;
+  }
 
+  .titleBreak {
+    display: none;
+  }
+
+  .projectTitle {
+    margin-bottom: 4px;
+  }
   .content h2 {
     margin-bottom: 14px;
     font-size: 12px;

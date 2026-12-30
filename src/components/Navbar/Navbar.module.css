@@ -40,6 +40,7 @@
   --button-bg: rgba(255, 245, 220, 0.7);
   --button-hover: rgba(255, 245, 220, 0.9);
   --button-text: #8d191c;
+  --burger: #fff5dc;
 }
 
 .contentTheme {
@@ -49,6 +50,7 @@
   --button-bg: #a84d49;
   --button-hover: #8d191c;
   --button-text: #fff5dc;
+  --burger: #8d191c;
 }
 
 .header::before {
@@ -220,6 +222,14 @@
   mask-position: center;
 }
 
+.menuButton {
+  display: none;
+}
+
+.mobileMenu {
+  display: none;
+}
+
 @media (max-width: 1024px) {
   .header {
     width: calc(100% - 40px);
@@ -263,84 +273,344 @@
 
 @media (max-width: 768px) {
   .header {
-    --nav-top: 16px;
+    --nav-top: 0px;
 
-    width: calc(100% - 24px);
+    top: 0;
+    left: 0;
 
+    width: 100%;
     height: auto;
-    min-height: 64px;
+
+    transform: none;
+
+    padding: 14px 18px;
+    box-sizing: border-box;
+  }
+
+  .header::before {
+    top: 0;
+    bottom: 0;
+    left: 0;
+
+    width: 100%;
+
+    transform: none;
   }
 
   .nav {
-    flex-wrap: wrap;
+    height: auto;
 
-    justify-content: space-between;
+    padding: 0;
 
-    gap: 12px;
+    background: transparent;
+    border-radius: 0;
+  }
 
-    padding: 12px 16px;
+  .navLinks,
+  .contactButton {
+    display: none;
+  }
 
-    border-radius: 28px;
+  .logoLink {
+    width: 48px;
+    height: 48px;
+
+    border-radius: 50%;
+
+    background: var(--nav-bg);
+
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+
+    transition: background-color 0.4s ease;
   }
 
   .logo {
-    width: 42px;
+    width: 28px;
     height: auto;
+
+    transform: translateY(-4%);
   }
 
-  .navLinks {
-    gap: 18px;
+  .menuButton {
+    width: 44px;
+    height: 44px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+
+    padding: 0;
+
+    border: 0;
+    background: transparent;
+
+    color: var(--burger);
+
+    cursor: pointer;
+
+    -webkit-tap-highlight-color: transparent;
   }
 
-  .navLink,
-  .active {
-    font-size: 14px;
+  .menuButton span {
+    display: block;
+
+    width: 30px;
+    height: 2px;
+
+    border-radius: 2px;
+
+    background: currentColor;
+
+    transition: background-color 0.4s ease;
   }
 
-  .contactButton {
-    width: 100%;
-    min-width: 0;
+  .mobileMenu {
+    position: fixed;
+    inset: 0;
 
-    height: 42px;
+    z-index: 10000;
 
-    font-size: 15px;
+    display: flex;
+    flex-direction: column;
+
+    padding:
+      14px
+      18px
+      calc(28px + env(safe-area-inset-bottom));
+
+    box-sizing: border-box;
+
+    overflow-y: auto;
+
+    background: #8d191c;
+    color: #fff5dc;
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    transition:
+      opacity 0.35s ease,
+      visibility 0s linear 0.35s;
   }
 
-  .arrow {
+  .menuOpen {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+
+    transition: opacity 0.35s ease;
+  }
+
+  .menuTop {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .menuLogoLink {
+    width: 48px;
+    height: 48px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: rgba(255, 245, 220, 0.14);
+  }
+
+  .menuLogo {
+    display: block;
+
+    width: 28px;
+    height: auto;
+
+    transform: translateY(-4%);
+  }
+
+  .closeButton {
+    position: relative;
+
+    width: 44px;
+    height: 44px;
+
+    padding: 0;
+
+    border: 0;
+    background: transparent;
+
+    color: #fff5dc;
+
+    cursor: pointer;
+
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .closeButton span {
+    position: absolute;
+
+    top: 21px;
+    left: 7px;
+
+    width: 30px;
+    height: 2px;
+
+    border-radius: 2px;
+
+    background: currentColor;
+  }
+
+  .closeButton span:first-child {
+    transform: rotate(45deg);
+  }
+
+  .closeButton span:last-child {
+    transform: rotate(-45deg);
+  }
+
+  .menuLinks {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+
+    margin: auto 0;
+    padding: 40px 0;
+  }
+
+  .menuLink {
+    font-family: "Montserrat", sans-serif;
+    font-size: clamp(40px, 12vw, 56px);
+    font-weight: 500;
+    line-height: 1.15;
+
+    color: rgba(255, 245, 220, 0.72);
+
+    text-decoration: none;
+
+    opacity: 0;
+    transform: translateY(16px);
+
+    transition:
+      opacity 0.45s ease,
+      transform 0.45s ease,
+      color 0.3s ease;
+  }
+
+  .menuLinkActive {
+    font-weight: 700;
+    color: #fff5dc;
+  }
+
+  .menuOpen .menuLink {
+    opacity: 1;
+    transform: none;
+  }
+
+  .menuOpen .menuLink:nth-child(1) {
+    transition-delay: 0.08s;
+  }
+
+  .menuOpen .menuLink:nth-child(2) {
+    transition-delay: 0.14s;
+  }
+
+  .menuOpen .menuLink:nth-child(3) {
+    transition-delay: 0.2s;
+  }
+
+  .menuFooter {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+  }
+
+  .menuContact {
+    height: 52px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    border-radius: 90px;
+
+    background: #fff5dc;
+    color: #8d191c;
+
+    font-family: "Montserrat", sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1;
+
+    text-decoration: none;
+  }
+
+  .menuContact .arrow {
     width: 14px;
     height: 16px;
+  }
+
+  .menuMeta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 10px 16px;
+
+    padding-top: 16px;
+
+    border-top: 1px solid rgba(255, 245, 220, 0.3);
+
+    font-family: "Montserrat", sans-serif;
+    font-size: 12px;
+  }
+
+  .menuMeta a {
+    color: rgba(255, 245, 220, 0.8);
+    text-decoration: none;
   }
 }
 
 @media (max-width: 380px) {
-  .nav {
-    padding: 12px;
+  .header {
+    padding: 12px 14px;
   }
 
-  .logo {
-    width: 36px;
+  .logoLink,
+  .menuLogoLink {
+    width: 42px;
+    height: 42px;
   }
 
-  .navLinks {
-    gap: 12px;
+  .logo,
+  .menuLogo {
+    width: 24px;
   }
 
-  .navLink,
-  .active {
-    font-size: 12px;
-  }
-
-  .contactButton {
-    height: 40px;
-    font-size: 14px;
+  .menuButton span {
+    width: 26px;
   }
 }
 
 .logoLink:focus-visible,
 .navLink:focus-visible,
 .active:focus-visible,
-.contactButton:focus-visible {
+.contactButton:focus-visible,
+.menuButton:focus-visible {
   outline: 2px solid var(--nav-text);
+  outline-offset: 4px;
+}
+
+.menuLogoLink:focus-visible,
+.closeButton:focus-visible,
+.menuLink:focus-visible,
+.menuContact:focus-visible,
+.menuMeta a:focus-visible {
+  outline: 2px solid #fff5dc;
   outline-offset: 4px;
 }
 
@@ -350,7 +620,9 @@
   .nav,
   .navLink,
   .active,
-  .contactButton {
+  .contactButton,
+  .mobileMenu,
+  .menuLink {
     transition: none;
   }
 }
