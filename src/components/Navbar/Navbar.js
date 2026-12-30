@@ -59,7 +59,8 @@ const [showCreamShape, setShowCreamShape] = useState(false);
 
       const isVideoPage =
         pathname === "/" ||
-        pathname.startsWith("/films/");
+        pathname.startsWith("/films/") ||
+        pathname.startsWith("/about");
 
       if (!isVideoPage) {
         setIsVisible(true);

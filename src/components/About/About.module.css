@@ -1,300 +1,164 @@
-/* =========================
-   SHARED CONTENT WIDTH
-========================= */
-
-.content {
-  width: min(100% - 64px, 620px);
-  margin: 0 auto;
+.hero {
+  position: relative;
+  height: 100vh;
+  overflow: hidden;
+  background: #000;
 }
 
-
-/* =========================
-   ABOUT PAGE
-========================= */
-
-.about {
-  width: 100%;
-  min-height: 700px;
-
-  padding: 110px 0 100px;
-
-  background: #ffffff;
+@supports (height: 100svh) {
+  .hero {
+    height: 100svh;
+  }
 }
 
-.title {
-  margin-bottom: 55px;
+.heroImage {
+  object-fit: cover;
+  object-position: center;
+}
+
+.heroTitle {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -0.15em;
+  z-index: 1;
+
+  margin: 0;
 
   font-family: "Montserrat", sans-serif;
-  font-size: 24px;
-  font-weight: 700;
-}
-
-
-/* =========================
-   ABOUT GRID
-========================= */
-
-.aboutGrid {
-  display: grid;
-
-  grid-template-columns: 1fr 0.9fr;
-
-  gap: 70px;
-
-  align-items: start;
-}
-
-
-/* =========================
-   ABOUT TEXT
-========================= */
-
-.aboutText {
-  font-family: "Montserrat", sans-serif;
-}
-
-.aboutText p {
-  margin-bottom: 24px;
-  width: 95%;
-
-  font-size: 17px;
-  font-weight: 400;
-
-  line-height: 1.35;
-}
-
-.aboutText p:last-child {
-  margin-bottom: 0;
-}
-
-
-/* =========================
-   PROFILE
-========================= */
-
-.profile {
-  width: 100%;
-}
-
-.profileImage {
-  width: 100%;
-
-  aspect-ratio: 0.7 / 1;
-
-  background: #cccccb;
-}
-
-.profileCaption {
-  margin-top: 8px;
-
-  font-family: "Montserrat", sans-serif;
-  font-size: 14px;
-  font-weight: 400;
-}
-
-
-/* =========================
-   LET'S CONNECT
-========================= */
-
-.connect {
-  width: 100%;
-
-  padding: 48px 0 35px;
-
-  background: #eeeeee;
-}
-
-.connectTitle {
-  margin-bottom: 38px;
-
-  font-family: "Montserrat", sans-serif;
-  font-size: 18px;
-  font-weight: 700;
-}
-
-
-/* =========================
-   CONTACT BOX
-========================= */
-
-.contactBox {
-  width: 100%;
-
-  padding: 28px;
-
-  background: #d8d8d8;
-}
-
-.contactRow {
-  display: grid;
-
-  grid-template-columns: 30px 1fr;
-  align-items: center;
-
-  gap: 16px;
-
-  margin-bottom: 15px;
-}
-
-.contactRow:last-child {
-  margin-bottom: 0;
-}
-
-.contactRow span {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  font-size: 23px;
-}
-
-.contactField {
-  width: 100%;
-  height: 31px;
-
-  border: 1px solid #333333;
-}
-
-
-/* =========================
-   FOOTER
-========================= */
-
-.footer {
-  margin-top: 85px;
-
-  padding-bottom: 5px;
+  font-weight: 500;
+  font-size: 13.02vw;
+  line-height: 1;
+  letter-spacing: 0;
+  color: #FFF5DC;
 
   text-align: center;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.aboutSection {
+  background: #FFF5DC;
+  padding: 5.95vw 0 3.36vw;
+}
+
+.body {
+  position: relative;
+  width: 34.3vw;
+  margin-left: 39.3vw;
 
   font-family: "Montserrat", sans-serif;
-  font-size: 11px;
+  font-weight: 400;
+  font-size: clamp(10.5px, 1.295vw, 19.6px);
+  line-height: 1.22;
+  color: #000;
+}
+
+.body p {
+  margin: 0 0 1.22em;
+}
+
+.body p:last-of-type {
+  margin-bottom: 0;
+}
+
+.highlight {
+  font-weight: 600;
+  color: #8D191C;
+}
+
+.quoteOpen,
+.quoteClose {
+  position: absolute;
+
+  font-weight: 700;
+  font-size: clamp(44.8px, 11.55vw, 175px);
+  line-height: 1;
+  color: #8D191C;
+
+  user-select: none;
+  pointer-events: none;
+}
+
+.quoteOpen {
+  right: 100%;
+  top: -0.24em;
+  margin-right: 1.4vw;
+}
+
+.quoteClose {
+  left: 100%;
+  bottom: -0.6em;
+  margin-left: 0.21vw;
+}
+
+.signature {
+  width: 34.3vw;
+  margin: 6.93vw 0 0 39.3vw;
+
+  font-family: "Montserrat", sans-serif;
+  font-size: clamp(10.5px, 1.295vw, 19.6px);
+  font-style: italic;
+  line-height: 1.22;
+  color: #8D191C;
+}
+
+.signatureName {
+  display: block;
+  font-weight: 700;
+}
+
+.signatureRole {
+  display: block;
   font-weight: 400;
 }
 
-
-/* =========================
-   TABLET
-========================= */
-
-@media (max-width: 768px) {
-  .content {
-    width: calc(100% - 48px);
+@media (min-width: 769px) and (max-width: 1100px) {
+  .aboutSection {
+    padding: 72px 0 48px;
   }
 
-  .about {
-    min-height: auto;
-
-    padding: 90px 0 80px;
-  }
-
-  .title {
-    margin-bottom: 40px;
-
-    font-size: 18px;
-  }
-
-  .aboutGrid {
-    gap: 40px;
-  }
-
-  .aboutText p {
-    font-size: 12px;
-  }
-
-  .connect {
-    padding: 44px 0 30px;
-  }
-
-  .footer {
-    margin-top: 65px;
-  }
-}
-
-
-/* =========================
-   MOBILE
-========================= */
-
-@media (max-width: 480px) {
-  .content {
-    width: calc(100% - 40px);
-  }
-
-  .about {
-    min-height: auto;
-
-    padding: 75px 0 60px;
-  }
-
-  .title {
-    margin-bottom: 30px;
-
-    font-size: 16px;
-  }
-
-  .aboutGrid {
-    grid-template-columns: 1fr;
-
-    gap: 35px;
-  }
-
-  .aboutText p {
-    margin-bottom: 18px;
-
-    font-size: 11px;
-
-    line-height: 1.4;
-  }
-
-
-  /* PROFILE */
-
-  .profile {
-    width: 70%;
-  }
-
-  .profileCaption {
-    font-size: 9px;
-  }
-
-
-  /* LET'S CONNECT */
-
-  .connect {
-    padding: 38px 0 25px;
-  }
-
-  .connectTitle {
-    margin-bottom: 24px;
-
+  .body {
+    width: 52vw;
+    margin-left: 28vw;
     font-size: 15px;
   }
 
-  .contactBox {
-    padding: 20px;
+  .quoteOpen,
+  .quoteClose {
+    font-size: 80px;
   }
 
-  .contactRow {
-    grid-template-columns: 24px 1fr;
-
-    gap: 12px;
-
-    margin-bottom: 12px;
+  .quoteOpen {
+    margin-right: 12px;
   }
 
-  .contactRow span {
-    font-size: 18px;
+  .signature {
+    width: 52vw;
+    margin: 56px 0 0 28vw;
+    font-size: 15px;
+  }
+}
+
+@media (max-width: 768px) {
+  .aboutSection {
+    padding: 64px 0 48px;
   }
 
-  .contactField {
-    height: 27px;
+  .body {
+    width: auto;
+    margin: 0 16vw 0 18vw;
+    font-size: 15px;
   }
 
-  .footer {
-    margin-top: 55px;
+  .quoteOpen,
+  .quoteClose {
+    font-size: 64px;
+  }
 
-    font-size: 9px;
+  .signature {
+    width: auto;
+    margin: 48px 16vw 0 18vw;
+    font-size: 15px;
   }
 }
