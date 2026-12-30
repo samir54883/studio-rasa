@@ -5,7 +5,7 @@ import Footer from "@/components/Footer/Footer";
 import { getNextFilm } from "@/data/films";
 import FilmVideo from "./FilmVideo";
 
-const basePath = "/studio-rasa";
+const basePath = "";
 
 export default function FilmProject({ film }) {
   const nextFilm = getNextFilm(film.slug);
