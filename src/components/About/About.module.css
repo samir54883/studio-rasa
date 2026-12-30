@@ -27,7 +27,7 @@
 
   font-family: "Montserrat", sans-serif;
   font-weight: 500;
-  font-size: 13.02vw;
+  font-size: 15vw;
   line-height: 1;
   letter-spacing: 0;
   color: #FFF5DC;
@@ -150,7 +150,9 @@
     margin: 0 16vw 0 18vw;
     font-size: 15px;
   }
-
+.heroTitle {
+    font-size: 19vw;
+  }
   .quoteOpen,
   .quoteClose {
     font-size: 64px;
