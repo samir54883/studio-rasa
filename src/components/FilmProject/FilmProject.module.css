@@ -19,7 +19,6 @@
   isolation: isolate;
 }
 
-
 .heroVideo {
   position: absolute;
 
@@ -34,7 +33,6 @@
   border: 0;
   pointer-events: none;
 }
-
 
 .heroCover {
   object-fit: cover;
@@ -71,10 +69,12 @@
 
 .projectTitle {
   margin: 0 0 20px;
-  font-family: "Montserrat", sans-serif;
-  font-size: 72px;
-  font-weight: 500;
-  line-height: 1;
+  font-family: var(--font-cormorant), serif;
+  font-size: 60px;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: 0;
+  text-transform: uppercase;
   color: #8d191c;
   overflow-wrap: anywhere;
 }
@@ -109,9 +109,9 @@
 
 .headline {
   margin: 0 0 35px;
-  font-family: "Montserrat", sans-serif;
-  font-size: 22.4px;
-  font-weight: 600;
+  font-family: var(--font-cormorant), serif;
+  font-size: 34px;
+  font-weight: 700;
   line-height: 1.2;
   color: #8d191c;
 }
@@ -253,7 +253,7 @@
   }
 
   .projectTitle {
-    font-size: 56px;
+    font-size: 50px;
   }
 
   .studio {
@@ -265,7 +265,7 @@
   }
 
   .headline {
-    font-size: 19.2px;
+    font-size: 29px;
   }
 
   .description {
@@ -303,7 +303,7 @@
   }
 
   .projectTitle {
-    font-size: 43.2px;
+    font-size: 40px;
   }
 
   .studio {
@@ -315,7 +315,7 @@
   }
 
   .headline {
-    font-size: 16px;
+    font-size: 23px;
   }
 
   .description {
@@ -368,7 +368,7 @@
   }
 
   .projectTitle {
-    font-size: clamp(33.6px, 8.8vw, 48px);
+    font-size: clamp(36px, 10vw, 44px);
     overflow-wrap: normal;
   }
 
@@ -381,7 +381,7 @@
   }
 
   .headline {
-    font-size: 15.2px;
+    font-size: 21px;
     margin-bottom: 25px;
   }
 

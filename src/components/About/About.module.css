@@ -20,16 +20,17 @@
   position: absolute;
   left: 0;
   right: 0;
-  bottom: -0.15em;
+  bottom: -0.19em;
   z-index: 1;
 
   margin: 0;
 
-  font-family: "Montserrat", sans-serif;
+  font-family: var(--font-cormorant), serif;
   font-weight: 500;
-  font-size: 15vw;
+  font-size: 15.2vw;
   line-height: 1;
   letter-spacing: 0;
+  text-transform: uppercase;
   color: #FFF5DC;
 
   text-align: center;
@@ -145,14 +146,16 @@
     padding: 64px 0 48px;
   }
 
+  .heroTitle {
+    font-size: 20vw;
+  }
+
   .body {
     width: auto;
     margin: 0 16vw 0 18vw;
     font-size: 15px;
   }
-.heroTitle {
-    font-size: 19vw;
-  }
+
   .quoteOpen,
   .quoteClose {
     font-size: 64px;

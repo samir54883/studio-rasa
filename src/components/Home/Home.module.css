@@ -40,11 +40,12 @@
 
 .sectionHeading {
   margin: 0;
-  font-family: "Montserrat", sans-serif;
-  font-size: 72px;
+  font-family: var(--font-cormorant), serif;
+  font-size: clamp(64px, 7.6vw, 115px);
   font-weight: 500;
   line-height: 1;
   letter-spacing: 0;
+  text-transform: uppercase;
   color: #8d191c;
 }
 
